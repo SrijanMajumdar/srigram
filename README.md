@@ -1,14 +1,13 @@
 # Srigram
 
-Srigram is a simple, modern, and asynchronous Telegram Bot API client for Python, designed to mimic the clean and elegant syntax of Pyrogram. Built on top of `httpx` and `asyncio`, it provides a robust foundation for building Telegram bots.
+Srigram is a simple, modern, and asynchronous Telegram Bot API client for Python, designed with a unique "Sri" signature protocol. Built on top of `httpx` and `asyncio`, it provides a robust foundation for building Telegram bots.
 
 ## Features
 
 *   **Asynchronous Core**: Fully async using `asyncio` and `httpx`.
-*   **Decorator-based Dispatcher**: Register handlers easily with `@client.on_message`.
+*   **"Sri" Protocol**: Strict naming conventions and signature verification.
 *   **Type Hinting**: Comprehensive dataclasses for Telegram objects (`Message`, `Chat`, `User`, etc.).
-*   **Bound Methods**: Convenience methods like `message.reply_text()` and `callback_query.answer()`.
-*   **Media Support**: Send photos, documents, videos, and animations via URL, file ID, or local file upload.
+*   **Mixins**: Modular architecture with method mixins.
 
 ## Installation
 
@@ -20,69 +19,23 @@ pip install srigram
 
 ## Quickstart
 
-Here is a simple echo bot example:
+Here is a simple echo bot example adhering to the Sri protocol:
 
 ```python
 import asyncio
-from srigram import Client, Message
+from srigram import SriClient, Message
 
-# Initialize the client with your bot token
-app = Client("YOUR_BOT_TOKEN")
+# Initialize the client with your bot token and mandatory signature
+app = SriClient("YOUR_BOT_TOKEN", signature="Sri")
 
-@app.on_message
-async def echo(client: Client, message: Message):
+@app.sri_on_message()
+async def echo(client: SriClient, message: Message):
     # Reply to the message using the bound method
-    await message.reply_text(f"You said: {message.text}")
+    # Note: sri_reply_text is a placeholder in this skeleton
+    await message.sri_reply_text(f"You said: {message.text}")
 
 if __name__ == "__main__":
-    asyncio.run(app.run())
-```
-
-## Inline Keyboards
-
-Srigram supports Inline Keyboards and Callback Queries.
-
-```python
-from srigram import Client, Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
-import asyncio
-
-app = Client("YOUR_BOT_TOKEN")
-
-@app.on_message
-async def start(client: Client, message: Message):
-    if message.text == "/start":
-        keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Click Me", callback_data="clicked")]
-        ])
-        await message.reply_text("Here is a button:", reply_markup=keyboard)
-
-@app.on_callback_query
-async def handle_callback(client: Client, query: CallbackQuery):
-    if query.data == "clicked":
-        await query.answer("You clicked the button!", show_alert=True)
-        # You can also edit the message
-        await client.edit_message_text(
-            chat_id=query.message.chat.id,
-            message_id=query.message.message_id,
-            text="Button clicked!"
-        )
-
-if __name__ == "__main__":
-    asyncio.run(app.run())
-```
-
-## Sending Media
-
-You can send media using URLs, file IDs, or local files.
-
-```python
-@app.on_message
-async def send_photo_example(client: Client, message: Message):
-    # Send from URL
-    await client.send_photo(message.chat.id, "https://example.com/image.jpg", caption="From URL")
-
-    # Send from local file
-    await client.send_photo(message.chat.id, "path/to/image.png", caption="From File")
+    asyncio.run(app.sri_run())
 ```
 
 ## Contributing
