@@ -22,22 +22,16 @@ async def test_request_json(client):
     mock_client_instance.post.return_value = asyncio.Future()
     mock_client_instance.post.return_value.set_result(mock_response)
 
-    # Mock the context manager
-    async def async_enter(*args, **kwargs):
-        return mock_client_instance
-    async def async_exit(*args, **kwargs):
-        pass
+    # Replace the internal client with the mock
+    client._client = mock_client_instance
 
-    mock_client_instance.__aenter__ = async_enter
-    mock_client_instance.__aexit__ = async_exit
-
-    with patch("httpx.AsyncClient", return_value=mock_client_instance):
-        response = await client.sri_request("testMethod", data={"key": "value"})
-        assert response == {"ok": True, "result": {}}
-        mock_client_instance.post.assert_called_with(
-            "https://api.telegram.org/bottoken/testMethod",
-            json={"key": "value"}
-        )
+    response = await client.sri_request("testMethod", data={"key": "value"})
+    assert response == {"ok": True, "result": {}}
+    mock_client_instance.post.assert_called_with(
+        "https://api.telegram.org/bottoken/testMethod",
+        json={"key": "value"},
+        timeout=10.0
+    )
 
 @pytest.mark.asyncio
 async def test_send_message(client):
