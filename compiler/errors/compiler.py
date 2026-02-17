@@ -24,7 +24,7 @@ import re
 import shutil
 
 HOME = "compiler/errors"
-DEST = "pyrogram/errors/exceptions"
+DEST = "srigram/errors/exceptions"
 NOTICE_PATH = "NOTICE"
 
 
@@ -142,7 +142,7 @@ def start():
                 code, name = re.search(r"(\d+)_([A-Z_]+)", i).groups()
                 classes = get_classes_from_file("{}/{}_{}.py".format(DEST, name.lower(), code))
                 for j in classes:
-                    if j not in ["BaseException", "Exception", "PyrogramException"]:
+                    if j not in ["BaseException", "Exception", "SrigramException"]:
                         all_classes.append(j)
             f_init.write("__all__ = [\n")
             all_classes = sorted(set(all_classes))
@@ -159,7 +159,7 @@ def start():
 
 if "__main__" == __name__:
     HOME = "."
-    DEST = "../../pyrogram/errors/exceptions"
+    DEST = "../../srigram/errors/exceptions"
     NOTICE_PATH = "../../NOTICE"
 
     start()

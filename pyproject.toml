@@ -1,9 +1,9 @@
 [project]
-name = "pyrofork"
+name = "srigram"
 dynamic = ["version"]
 description = "Fork of pyrogram. Elegant, modern and asynchronous Telegram MTProto API framework in Python for users and bots"
-authors = [{ name = "wulan17", email = "mayuri@mayuri.my.id" }]
-dependencies = ["pyaes==1.6.1", "pysocks==1.7.1", "pymediainfo-pyrofork>=6.0.1,<7.0.0"]
+authors = [{ name = "Srijanmajumdar", email = "srijanae028@gmail.com" }]
+dependencies = ["pyaes==1.6.1", "pysocks==1.7.1", "pymediainfo-srigram>=6.0.1,<7.0.0"]
 readme = "README.md"
 license = "LGPL-3.0-or-later"
 requires-python = "~=3.10"
@@ -40,10 +40,10 @@ path = "pyrogram/__init__.py"
 
 [project.urls]
 Homepage = "https://github.com/Mayuri-Chan"
-Tracker = "https://github.com/Mayuri-Chan/pyrofork/issues"
+Tracker = "https://github.com/Mayuri-Chan/srigram/issues"
 Community = "https://t.me/MayuriChan_Chat"
-Source = "https://github.com/Mayuri-Chan/pyrofork"
-Documentation = "https://pyrofork.wulan17.dev"
+Source = "https://github.com/Mayuri-Chan/srigram"
+Documentation = "https://srigram.Srijanmajumdar.dev"
 
 [build-system]
 requires = ["hatchling"]
@@ -67,7 +67,7 @@ docs = [
 ]
 
 speedup = [
-    "tgcrypto-pyrofork>=1.2.6",
+    "tgcrypto-srigram>=1.2.6",
     "uvloop>=0.19.0"
 ]
 
