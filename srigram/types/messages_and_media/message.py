@@ -2,7 +2,8 @@ from dataclasses import dataclass, field
 from typing import Optional, List, Dict, Any
 from ..user_and_chats.user import User
 from ..user_and_chats.chat import Chat
-from ..inline_mode.inline_keyboard import InlineKeyboardMarkup
+from ..keyboards.inline_keyboard import InlineKeyboardMarkup
+import json
 
 # Placeholder for media types as they were not explicitly requested to be separated
 # but are part of the original message structure.
@@ -88,7 +89,7 @@ class Message:
     @classmethod
     def from_dict(cls, data: Dict[str, Any], client: Any = None) -> 'Message':
         from_user = User.from_dict(data['from']) if 'from' in data else None
-        chat = Chat.from_dict(data['chat'])
+        chat = Chat.from_dict(data['chat'], client)
 
         photo = [PhotoSize.from_dict(p) for p in data['photo']] if 'photo' in data else None
         animation = Animation.from_dict(data['animation']) if 'animation' in data else None
@@ -107,11 +108,25 @@ class Message:
             sri=client
         )
 
-    async def sri_reply_text(self, text: str, reply_markup: Optional[InlineKeyboardMarkup] = None):
+    async def sri_reply_text(self, text: str, reply_markup: Optional[Any] = None):
         if self.sri:
+            rm = None
+            if reply_markup:
+                 # Check if it has to_dict and use it
+                if hasattr(reply_markup, 'to_dict'):
+                    rm = json.dumps(reply_markup.to_dict())
+                else:
+                    rm = reply_markup # Assume it's already processed or raw
+
             return await self.sri.sri_send_message(
                 chat_id=self.chat.id,
                 text=text,
-                reply_markup=reply_markup
+                reply_markup=rm
             )
         raise RuntimeError("Client not bound to message (sri attribute is missing)")
+
+    async def sri_ban_member(self, user_id: int):
+        return await self.chat.sri_ban_member(user_id)
+
+    async def sri_unban_member(self, user_id: int):
+        return await self.chat.sri_unban_member(user_id)

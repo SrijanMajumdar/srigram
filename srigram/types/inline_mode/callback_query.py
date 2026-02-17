@@ -14,6 +14,14 @@ class CallbackQuery:
     data: Optional[str] = None
     sri: Any = field(default=None, repr=False)
 
+    async def sri_answer(self, text: str, show_alert: bool = False):
+        if self.sri:
+            return await self.sri._sri_request(
+                "answerCallbackQuery",
+                {"callback_query_id": self.id, "text": text, "show_alert": show_alert}
+            )
+        raise RuntimeError("Client not bound to callback query (sri attribute is missing)")
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any], client: Any = None) -> 'CallbackQuery':
         # Avoid circular import at runtime
