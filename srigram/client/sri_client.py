@@ -5,7 +5,6 @@ import json
 from typing import Optional, Dict, Any, Union
 from ..methods import Methods
 from .dispatcher import Dispatcher
-from ..handlers import SriMessageHandler, SriCallbackHandler
 from ..errors import SriSignatureError
 
 class SriClient(Methods):
@@ -15,7 +14,7 @@ class SriClient(Methods):
 
         self.bot_token = bot_token
         self.base_url = f"https://api.telegram.org/bot{self.bot_token}"
-        self.dispatcher = Dispatcher(self)
+        self.dispatcher = Dispatcher()
         self._running = False
         self._client = httpx.AsyncClient(timeout=10.0)
 
@@ -59,15 +58,9 @@ class SriClient(Methods):
             logging.error(f"Request error: {e}")
             raise
 
-    def sri_on_message(self, filters=None):
+    def sri_on_message(self):
         def decorator(func):
-            self.dispatcher.message_handlers.append(SriMessageHandler(func, filters))
-            return func
-        return decorator
-
-    def sri_on_callback_query(self, filters=None):
-        def decorator(func):
-            self.dispatcher.callback_query_handlers.append(SriCallbackHandler(func, filters))
+            self.dispatcher.register_message_handler(func)
             return func
         return decorator
 
@@ -87,9 +80,8 @@ class SriClient(Methods):
                     response = await self.sri_get_updates(offset)
                     if "result" in response and response["result"]:
                         for update in response["result"]:
-                            print(f"New Update: {update}")
                             offset = update["update_id"] + 1
-                            await self.dispatcher.process_update(update)
+                            await self.dispatcher.process_update(update, self)
                     await asyncio.sleep(0.1)
                 except Exception as e:
                     print(e)

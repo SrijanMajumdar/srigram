@@ -1,24 +1,16 @@
-import asyncio
-from ..types import Message, CallbackQuery
+from ..types import Message
 
 class Dispatcher:
-    def __init__(self, client):
-        self.client = client
+    def __init__(self):
         self.message_handlers = []
-        self.callback_query_handlers = []
 
-    async def process_update(self, update):
+    def register_message_handler(self, func):
+        self.message_handlers.append(func)
+
+    async def process_update(self, update, client):
         if "message" in update:
-            message = Message.from_dict(update["message"], client=self.client)
+            # Initialize Message object as requested
+            message = Message(update["message"], client)
+            # Iterate through handlers and execute them
             for handler in self.message_handlers:
-                # Basic filtering
-                if handler.filters and not handler.filters(message):
-                    continue
-                asyncio.create_task(handler.callback(self.client, message))
-        elif "callback_query" in update:
-            callback_query = CallbackQuery.from_dict(update["callback_query"], client=self.client)
-            for handler in self.callback_query_handlers:
-                # Basic filtering
-                if handler.filters and not handler.filters(callback_query):
-                    continue
-                asyncio.create_task(handler.callback(self.client, callback_query))
+                await handler(client, message)

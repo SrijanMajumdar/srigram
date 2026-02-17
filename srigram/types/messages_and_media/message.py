@@ -4,8 +4,6 @@ from ..user_and_chats.user import User
 from ..user_and_chats.chat import Chat
 from ..inline_mode.inline_keyboard import InlineKeyboardMarkup
 
-# Placeholder for media types as they were not explicitly requested to be separated
-# but are part of the original message structure.
 @dataclass
 class PhotoSize:
     file_id: str
@@ -72,46 +70,33 @@ class Document:
             file_size=data.get('file_size')
         )
 
-@dataclass
 class Message:
-    message_id: int
-    date: int
-    chat: Chat
-    from_user: Optional[User] = None
-    text: Optional[str] = None
-    photo: Optional[List[PhotoSize]] = None
-    animation: Optional[Animation] = None
-    document: Optional[Document] = None
-    caption: Optional[str] = None
-    sri: Any = field(default=None, repr=False)
+    def __init__(self, data: Dict[str, Any], client: Any):
+        self.sri = client
+        self.raw_data = data
+        self.message_id = data.get('message_id')
+        self.date = data.get('date')
+        self.text = data.get('text')
+        self.caption = data.get('caption')
+
+        # Chat parsing
+        chat_data = data.get('chat', {})
+        self.chat_id = chat_data.get('id')
+        self.chat = Chat.from_dict(chat_data) if chat_data else None
+
+        # User parsing
+        from_user_data = data.get('from')
+        self.from_user = User.from_dict(from_user_data) if from_user_data else None
+
+        # Media parsing
+        self.photo = [PhotoSize.from_dict(p) for p in data['photo']] if 'photo' in data else None
+        self.animation = Animation.from_dict(data['animation']) if 'animation' in data else None
+        self.document = Document.from_dict(data['document']) if 'document' in data else None
+
+    async def sri_reply_text(self, text: str):
+        await self.sri._sri_request("sendMessage", {"chat_id": self.chat_id, "text": text})
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any], client: Any = None) -> 'Message':
-        from_user = User.from_dict(data['from']) if 'from' in data else None
-        chat = Chat.from_dict(data['chat'])
-
-        photo = [PhotoSize.from_dict(p) for p in data['photo']] if 'photo' in data else None
-        animation = Animation.from_dict(data['animation']) if 'animation' in data else None
-        document = Document.from_dict(data['document']) if 'document' in data else None
-
-        return cls(
-            message_id=data['message_id'],
-            date=data['date'],
-            chat=chat,
-            from_user=from_user,
-            text=data.get('text'),
-            photo=photo,
-            animation=animation,
-            document=document,
-            caption=data.get('caption'),
-            sri=client
-        )
-
-    async def sri_reply_text(self, text: str, reply_markup: Optional[InlineKeyboardMarkup] = None):
-        if self.sri:
-            return await self.sri.sri_send_message(
-                chat_id=self.chat.id,
-                text=text,
-                reply_markup=reply_markup
-            )
-        raise RuntimeError("Client not bound to message (sri attribute is missing)")
+        # Kept for backward compatibility if needed, but the preferred way is init
+        return cls(data, client)
