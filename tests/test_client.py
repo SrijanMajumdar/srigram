@@ -60,7 +60,7 @@ async def test_dispatcher(client):
     }
 
     # We use side_effect to return list first time, then raise CancelledError
-    client.sri_get_updates = AsyncMock(side_effect=[[update_data], asyncio.CancelledError])
+    client.sri_get_updates = AsyncMock(side_effect=[{"ok": True, "result": [update_data]}, asyncio.CancelledError])
 
     handler_called = asyncio.Future()
 
