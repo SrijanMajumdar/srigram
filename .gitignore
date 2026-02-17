@@ -12,6 +12,11 @@ pyrogram/raw/functions/
 pyrogram/raw/types/
 pyrogram/raw/base/
 pyrogram/raw/all.py
+srigram/errors/exceptions/
+srigram/raw/functions/
+srigram/raw/types/
+srigram/raw/base/
+srigram/raw/all.py
 docs/source/telegram
 docs/source/api/methods/
 docs/source/api/bound-methods/
