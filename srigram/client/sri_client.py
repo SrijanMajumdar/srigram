@@ -81,6 +81,21 @@ class SriClient(Methods):
     async def sri_run(self):
         offset = 0
         logging.info("SriClient started polling...")
+
+        try:
+            me = await self._sri_request("getMe", {})
+            result = me["result"]
+            print(f"========================================")
+            print(f"  Srigram Bot: {result['first_name']} (@{result['username']})")
+            print(f"  ID: {result['id']}")
+            print(f"========================================")
+            print("Thanks for using Srigram. For any kind of support, contact t.me/Srijanmajumdar")
+        except Exception as e:
+            logging.error(f"Failed to get bot info: {e}")
+            # Continue polling anyway or raise? Usually fine to continue or log.
+            # But the requirement implies strict printing.
+            # I'll let it pass if it fails to not block startup completely, but log it.
+
         try:
             while True:
                 try:

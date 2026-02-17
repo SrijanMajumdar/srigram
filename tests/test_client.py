@@ -47,6 +47,9 @@ async def test_send_message(client):
 
 @pytest.mark.asyncio
 async def test_dispatcher(client):
+    # Mock _sri_request to handle getMe and then pass through
+    get_me_response = {"ok": True, "result": {"id": 1, "first_name": "Test", "username": "test_bot"}}
+
     # Mock get_updates to return one update then raise CancelledError to stop loop
     update_data = {
         "update_id": 1,
@@ -58,6 +61,9 @@ async def test_dispatcher(client):
             "text": "/start"
         }
     }
+
+    # Mock _sri_request to return getMe first
+    client._sri_request = AsyncMock(return_value=get_me_response)
 
     # We use side_effect to return list first time, then raise CancelledError
     client.sri_get_updates = AsyncMock(side_effect=[{"ok": True, "result": [update_data]}, asyncio.CancelledError])
