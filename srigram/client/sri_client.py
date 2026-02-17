@@ -71,29 +71,28 @@ class SriClient(Methods):
             return func
         return decorator
 
-    async def sri_get_updates(self, offset: Optional[int] = None, timeout: int = 30) -> list:
-        data = {"timeout": timeout}
-        if offset:
-            data["offset"] = offset
-        result = await self.sri_request("getUpdates", data=data, timeout=timeout + 10.0)
-        return result.get("result", [])
+    async def sri_get_updates(self, offset: int, timeout: int = 60):
+        payload = {"offset": offset, "timeout": timeout}
+        return await self._sri_request("getUpdates", payload, timeout=timeout + 10.0)
 
     async def close(self):
         await self._client.aclose()
 
     async def sri_run(self):
-        self._running = True
         offset = 0
         logging.info("SriClient started polling...")
         try:
-            while self._running:
+            while True:
                 try:
-                    updates = await self.sri_get_updates(offset=offset)
-                    for update in updates:
-                        offset = update["update_id"] + 1
-                        await self.dispatcher.process_update(update)
+                    response = await self.sri_get_updates(offset)
+                    if "result" in response and response["result"]:
+                        for update in response["result"]:
+                            print(f"New Update: {update}")
+                            offset = update["update_id"] + 1
+                            await self.dispatcher.process_update(update)
+                    await asyncio.sleep(0.1)
                 except Exception as e:
-                    logging.error(f"Error in polling loop: {e}")
-                    await asyncio.sleep(5)
+                    print(e)
+                    await asyncio.sleep(1)
         finally:
             await self.close()
