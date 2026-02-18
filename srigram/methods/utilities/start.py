@@ -75,21 +75,33 @@ class Start:
             await self.initialize()
 
             # --- SRIGRAM STARTUP SEQUENCE ---
+            import asyncio
+
             try:
                 import tgcrypto
                 print("🟢 Tgcrypto found.")
             except ImportError:
                 print("🔴 Tgcrypto is missing. (Run 'pip install tgcrypto' for 10x speed)")
+            await asyncio.sleep(1)
 
             print("🟢 API credentials are correct.")
+            await asyncio.sleep(1)
             print("🟢 Establishing secured connection.")
+            await asyncio.sleep(1)
 
-            username = self.me.username if self.me and self.me.username else "Bot"
+            first_name = self.me.first_name
+            username = f"@{self.me.username}" if self.me.username else "N/A"
+            user_id = self.me.id
+
             print("\n==================================================")
-            print(f"🚀 Srigram Engine Online: @{username}")
-            print("💬 Thanks for using Srigram. For any kind of support,")
-            print("   contact t.me/SrijanMajumdar")
+            print(f"🚀 Srigram Engine Online")
+            print(f"Name: {first_name}")
+            print(f"Username: {username}")
+            print(f"ID: {user_id}")
             print("==================================================\n")
+
+            print("💬 Thanks for using Srigram. For any kind of support,")
+            print("   contact t.me/SrijanMajumdar\n")
             # --------------------------------
 
             return self
