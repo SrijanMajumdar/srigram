@@ -74,4 +74,22 @@ class Start:
             self.me = await self.get_me()
             await self.initialize()
 
+            # --- SRIGRAM STARTUP SEQUENCE ---
+            try:
+                import tgcrypto
+                print("🟢 Tgcrypto found.")
+            except ImportError:
+                print("🔴 Tgcrypto is missing. (Run 'pip install tgcrypto' for 10x speed)")
+
+            print("🟢 API credentials are correct.")
+            print("🟢 Establishing secured connection.")
+
+            username = self.me.username if self.me and self.me.username else "Bot"
+            print("\n==================================================")
+            print(f"🚀 Srigram Engine Online: @{username}")
+            print("💬 Thanks for using Srigram. For any kind of support,")
+            print("   contact t.me/SrijanMajumdar")
+            print("==================================================\n")
+            # --------------------------------
+
             return self

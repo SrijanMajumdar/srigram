@@ -78,7 +78,7 @@ class Run:
             run(coroutine)
         else:
             if inspect.iscoroutinefunction(self.start):
-                run(self._sri_fancy_startup())
+                run(self.start())
                 run(idle())
                 run(self.stop())
             else:
