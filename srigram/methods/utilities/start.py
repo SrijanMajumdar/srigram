@@ -94,14 +94,13 @@ class Start:
             user_id = self.me.id
 
             print("\n==================================================")
-            print(f"🚀 Srigram Engine Online")
+            print(f"🚀 Bot is Online")
             print(f"Name: {first_name}")
             print(f"Username: {username}")
             print(f"ID: {user_id}")
             print("==================================================\n")
 
-            print("💬 Thanks for using Srigram. For any kind of support,")
-            print("   contact t.me/SrijanMajumdar\n")
+            print("💬 Thanks for using Srigram. For any kind of support, Check https://t.me/Srigram")
             # --------------------------------
 
             return self
