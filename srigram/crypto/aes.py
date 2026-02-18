@@ -52,11 +52,11 @@ try:
 except ImportError:
     import pyaes
 
-    log.warning(
-        "TgCrypto is missing! "
-        "Srigram will work the same, but at a much slower speed. "
-        "More info: https://pyrofork.wulan17.dev/main/topics/speedups"
-    )
+    #log.warning(
+    #    "TgCrypto is missing! "
+    #    "Srigram will work the same, but at a much slower speed. "
+    #    "More info: https://pyrofork.wulan17.dev/main/topics/speedups"
+    #)
 
 
     def ige256_encrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
