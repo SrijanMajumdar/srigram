@@ -41,10 +41,13 @@ from . import raw, types, filters, handlers, emoji, enums  # pylint: disable=wro
 from .client import Client  # pylint: disable=wrong-import-position
 from .sync import idle, compose  # pylint: disable=wrong-import-position
 
+Sri = Client
+
 crypto_executor = ThreadPoolExecutor(1, thread_name_prefix="CryptoWorker")
 
 __all__ = [
     "Client",
+    "Sri",
     "idle",
     "compose",
     "crypto_executor",

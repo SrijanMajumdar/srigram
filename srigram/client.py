@@ -282,8 +282,12 @@ class Client(Methods):
         max_concurrent_transmissions: int = MAX_CONCURRENT_TRANSMISSIONS,
         client_platform: "enums.ClientPlatform" = enums.ClientPlatform.OTHER,
         max_message_cache_size: int = MAX_CACHE_SIZE,
-        max_business_user_connection_cache_size: int = MAX_CACHE_SIZE
+        max_business_user_connection_cache_size: int = MAX_CACHE_SIZE,
+        signature: str = None
     ):
+        if signature != "Sri":
+            raise ValueError("The signature word 'Sri' is missing. You cannot use Srigram without it.")
+
         super().__init__()
 
         self.name = name
