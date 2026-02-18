@@ -1378,6 +1378,47 @@ class Client(Methods):
     def guess_extension(self, mime_type: str) -> Optional[str]:
         return self.mimetypes.guess_extension(mime_type)
 
+    async def _sri_fancy_startup(self):
+        import sys, asyncio
+        from srigram.errors import ApiIdInvalid, AccessTokenInvalid
+
+        # 1. NPM-Style Loading Animation
+        spinner = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
+        for i in range(30):  # 3 seconds total
+            sys.stdout.write(f"\r{spinner[i % len(spinner)]} Booting up the MTProto Engine...")
+            sys.stdout.flush()
+            await asyncio.sleep(0.1)
+        sys.stdout.write("\r" + " " * 50 + "\r")  # Clear the line
+
+        # 2. Dependency Check
+        try:
+            import tgcrypto
+            print("🟢 Tgcrypto found.")
+        except ImportError:
+            print("🔴 Tgcrypto is missing. (Run 'pip install tgcrypto' for 10x speed)")
+        await asyncio.sleep(1)
+
+        # 3. Connection and Auth Check
+        try:
+            await self.start()
+            print("🟢 API credentials are correct.")
+            await asyncio.sleep(1)
+            print("🟢 Establishing secured connection.")
+            await asyncio.sleep(1)
+
+            # 4. The Srigram Banner
+            print("\n==================================================")
+            print(f"🚀 Srigram Engine Online: @{self.me.username}")
+            print("💬 Thanks for using Srigram. For any kind of support,")
+            print("   contact t.me/SrijanMajumdar")
+            print("==================================================\n")
+        except (ApiIdInvalid, AccessTokenInvalid):
+            print("🔴 Incorrect API credentials or Revoked Bot Token.")
+            sys.exit(1)
+        except Exception as e:
+            print(f"🔴 Failed to connect. Error: {e}")
+            sys.exit(1)
+
 
 class Cache:
     def __init__(self, capacity: int):

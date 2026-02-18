@@ -77,24 +77,11 @@ class Run:
         if coroutine is not None:
             run(coroutine)
         else:
-            def print_banner():
-                if self.me:
-                    print("\n" + "=" * 40)
-                    print(f"Srigram Client started as:")
-                    print(f"Name: {self.me.first_name}")
-                    print(f"ID: {self.me.id}")
-                    if self.me.username:
-                        print(f"Username: @{self.me.username}")
-                    print("=" * 40)
-                print("Thanks for using Srigram. For any kind of support, contact t.me/Srijanmajumdar\n")
-
             if inspect.iscoroutinefunction(self.start):
-                run(self.start())
-                print_banner()
+                run(self._sri_fancy_startup())
                 run(idle())
                 run(self.stop())
             else:
                 self.start()
-                print_banner()
                 run(idle())
                 self.stop()
