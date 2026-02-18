@@ -3,7 +3,7 @@ name = "srigram"
 dynamic = ["version"]
 description = "Fork of pyrogram. Elegant, modern and asynchronous Telegram MTProto API framework in Python for users and bots"
 authors = [{ name = "SrijanMajumdar", email = "srijanae028@gmail.com" }]
-dependencies = ["pyaes==1.6.1", "pysocks==1.7.1", "pymediainfo>=6.0.1,<7.0.0"]
+dependencies = ["pyaes==1.6.1", "pysocks==1.7.1", "pymediainfo>=6.0.1,<8.0.0"]
 readme = "README.md"
 requires-python = "~=3.10"
 classifiers = [
