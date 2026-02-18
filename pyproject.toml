@@ -41,9 +41,9 @@ path = "srigram/__init__.py"
 [project.urls]
 Homepage = "https://github.com/Srijanmajumdar"
 Tracker = "https://github.com/SrijanMajumdar/srigram/issues"
-Community = "https://t.me/OSRobots"
+Community = "https://t.me/srigram"
 Source = "https://github.com/SrijanMajumdar/srigram"
-Documentation = "https://t.me/OriginalSrijan"
+Documentation = "https://t.me/srigram"
 
 [build-system]
 requires = ["hatchling"]

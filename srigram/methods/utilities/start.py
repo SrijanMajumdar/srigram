@@ -81,7 +81,7 @@ class Start:
                 import tgcrypto
                 print("🟢 Tgcrypto found.")
             except ImportError:
-                print("🔴 Tgcrypto is missing. (Run 'pip install tgcrypto' for 10x speed)")
+                print("🟠 Tgcrypto is missing. (Run 'pip install tgcrypto' for 10x speed)")
             await asyncio.sleep(1)
 
             print("🟢 API credentials are correct.")
