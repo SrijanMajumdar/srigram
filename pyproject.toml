@@ -42,7 +42,7 @@ Documentation = "https://t.me/srigram"
 Developer = "https://t.me/SrijanMajumdar"
 
 [build-system]
-requires = ["hatchling==1.21.1"]
+requires = ["hatchling==1.28.0"]
 build-backend = "hatchling.build"
 
 [project.optional-dependencies]
