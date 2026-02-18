@@ -5,13 +5,11 @@ description = "Fork of pyrogram. Elegant, modern and asynchronous Telegram MTPro
 authors = [{ name = "SrijanMajumdar", email = "srijanae028@gmail.com" }]
 dependencies = ["pyaes==1.6.1", "pysocks==1.7.1", "pymediainfo>=6.0.1,<7.0.0"]
 readme = "README.md"
-license = "LGPL-3.0-or-later"
 requires-python = "~=3.10"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Natural Language :: English",
-    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
