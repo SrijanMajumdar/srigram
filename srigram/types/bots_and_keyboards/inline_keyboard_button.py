@@ -76,6 +76,9 @@ class InlineKeyboardButton(Object):
 
         copy_text (``str``, *optional*):
             A button that copies the text to the clipboard.
+
+        style (``str``, *optional*):
+            The style of the button. Can be "primary", "success", "danger", or "secondary".
     """
 
     def __init__(
@@ -90,7 +93,8 @@ class InlineKeyboardButton(Object):
         switch_inline_query_current_chat: Optional[str] = None,
         callback_game: Optional["types.CallbackGame"] = None,
         requires_password: Optional[bool] = None,
-        copy_text: Optional[str] = None
+        copy_text: Optional[str] = None,
+        style: Optional[str] = None
     ):
         super().__init__()
 
@@ -106,6 +110,7 @@ class InlineKeyboardButton(Object):
         self.requires_password = requires_password
         # self.pay = pay
         self.copy_text = copy_text
+        self.style = style
 
     @staticmethod
     def read(b: "raw.base.KeyboardButton"):
@@ -117,10 +122,22 @@ class InlineKeyboardButton(Object):
             except UnicodeDecodeError:
                 data = b.data
 
+            style = None
+            if b.style:
+                if isinstance(b.style, raw.types.KeyboardButtonStylePrimary):
+                    style = "primary"
+                elif isinstance(b.style, raw.types.KeyboardButtonStyleSuccess):
+                    style = "success"
+                elif isinstance(b.style, raw.types.KeyboardButtonStyleDanger):
+                    style = "danger"
+                elif isinstance(b.style, raw.types.KeyboardButtonStyleSecondary):
+                    style = "secondary"
+
             return InlineKeyboardButton(
                 text=b.text,
                 callback_data=data,
-                requires_password=getattr(b, "requires_password", None)
+                requires_password=getattr(b, "requires_password", None),
+                style=style
             )
 
         if isinstance(b, raw.types.KeyboardButtonUrl):
@@ -181,10 +198,22 @@ class InlineKeyboardButton(Object):
             # Telegram only wants bytes, but we are allowed to pass strings too, for convenience.
             data = bytes(self.callback_data, "utf-8") if isinstance(self.callback_data, str) else self.callback_data
 
+            style_obj = None
+            if self.style:
+                if self.style == "primary":
+                    style_obj = raw.types.KeyboardButtonStylePrimary()
+                elif self.style == "success":
+                    style_obj = raw.types.KeyboardButtonStyleSuccess()
+                elif self.style == "danger":
+                    style_obj = raw.types.KeyboardButtonStyleDanger()
+                elif self.style == "secondary":
+                    style_obj = raw.types.KeyboardButtonStyleSecondary()
+
             return raw.types.KeyboardButtonCallback(
                 text=self.text,
                 data=data,
-                requires_password=self.requires_password
+                requires_password=self.requires_password,
+                style=style_obj
             )
 
         if self.url is not None:
