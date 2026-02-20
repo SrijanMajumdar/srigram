@@ -248,10 +248,18 @@ def start(format: bool = False):
 
             namespace, name = qualname.split(".") if "." in qualname else ("", qualname)
             name = camel(name)
+
+            if name == "True":
+                name = "True_"
+
             qualname = ".".join([namespace, name]).lstrip(".")
 
             typespace, type = qualtype.split(".") if "." in qualtype else ("", qualtype)
             type = camel(type)
+
+            if type == "True":
+                type = "True_"
+
             qualtype = ".".join([typespace, type]).lstrip(".")
 
             # Pingu!
