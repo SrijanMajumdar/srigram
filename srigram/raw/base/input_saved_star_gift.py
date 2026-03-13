@@ -1,0 +1,39 @@
+#  # Srigram
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+from typing import Union
+from srigram import raw
+from srigram.raw.core import TLObject
+
+InputSavedStarGift = Union[raw.types.InputSavedStarGiftChat, raw.types.InputSavedStarGiftSlug, raw.types.InputSavedStarGiftUser]
+
+
+# noinspection PyRedeclaration
+class InputSavedStarGift:  # type: ignore
+    """Telegram API base type.
+
+    Constructors:
+        This base type has 3 constructors available.
+
+        .. currentmodule:: srigram.raw.types
+
+        .. autosummary::
+            :nosignatures:
+
+            InputSavedStarGiftChat
+            InputSavedStarGiftSlug
+            InputSavedStarGiftUser
+    """
+
+    QUALNAME = "srigram.raw.base.InputSavedStarGift"
+
+    def __init__(self):
+        raise TypeError("Base types can only be used for type checking purposes: "
+                        "you tried to use a base type instance as argument, "
+                        "but you need to instantiate one of its constructors instead. "
+                        "More info: https://pyrofork.wulan17.dev/telegram/base/input-saved-star-gift")

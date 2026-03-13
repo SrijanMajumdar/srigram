@@ -1,0 +1,49 @@
+#  # Srigram
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+from typing import Union
+from srigram import raw
+from srigram.raw.core import TLObject
+
+DataJSON = Union[raw.types.DataJSON]
+
+
+# noinspection PyRedeclaration
+class DataJSON:  # type: ignore
+    """Telegram API base type.
+
+    Constructors:
+        This base type has 1 constructor available.
+
+        .. currentmodule:: srigram.raw.types
+
+        .. autosummary::
+            :nosignatures:
+
+            DataJSON
+
+    Functions:
+        This object can be returned by 3 functions.
+
+        .. currentmodule:: srigram.raw.functions
+
+        .. autosummary::
+            :nosignatures:
+
+            bots.SendCustomRequest
+            bots.InvokeWebViewCustomMethod
+            phone.GetCallConfig
+    """
+
+    QUALNAME = "srigram.raw.base.DataJSON"
+
+    def __init__(self):
+        raise TypeError("Base types can only be used for type checking purposes: "
+                        "you tried to use a base type instance as argument, "
+                        "but you need to instantiate one of its constructors instead. "
+                        "More info: https://pyrofork.wulan17.dev/telegram/base/data-json")

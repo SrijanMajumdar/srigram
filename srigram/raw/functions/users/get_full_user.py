@@ -1,0 +1,56 @@
+#  # Srigram
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class GetFullUser(TLObject):  # type: ignore
+    """Telegram API function.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``B60F5918``
+
+    Parameters:
+        id (:obj:`InputUser <srigram.raw.base.InputUser>`):
+            N/A
+
+    Returns:
+        :obj:`users.UserFull <srigram.raw.base.users.UserFull>`
+    """
+
+    __slots__: List[str] = ["id"]
+
+    ID = 0xb60f5918
+    QUALNAME = "functions.users.GetFullUser"
+
+    def __init__(self, *, id: "raw.base.InputUser") -> None:
+        self.id = id  # InputUser
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "GetFullUser":
+        # No flags
+        
+        id = TLObject.read(b)
+        
+        return GetFullUser(id=id)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        # No flags
+        
+        b.write(self.id.write())
+        
+        return b.getvalue()

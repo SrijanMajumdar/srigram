@@ -1,0 +1,56 @@
+#  # Srigram
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class TextSuperscript(TLObject):  # type: ignore
+    """Telegram API type.
+
+    Constructor of :obj:`~srigram.raw.base.RichText`.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``C7FB5E01``
+
+    Parameters:
+        text (:obj:`RichText <srigram.raw.base.RichText>`):
+            N/A
+
+    """
+
+    __slots__: List[str] = ["text"]
+
+    ID = 0xc7fb5e01
+    QUALNAME = "types.TextSuperscript"
+
+    def __init__(self, *, text: "raw.base.RichText") -> None:
+        self.text = text  # RichText
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "TextSuperscript":
+        # No flags
+        
+        text = TLObject.read(b)
+        
+        return TextSuperscript(text=text)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        # No flags
+        
+        b.write(self.text.write())
+        
+        return b.getvalue()

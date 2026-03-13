@@ -1,0 +1,37 @@
+#  # Srigram
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+from typing import Union
+from srigram import raw
+from srigram.raw.core import TLObject
+
+DisallowedGiftsSettings = Union[raw.types.DisallowedGiftsSettings]
+
+
+# noinspection PyRedeclaration
+class DisallowedGiftsSettings:  # type: ignore
+    """Telegram API base type.
+
+    Constructors:
+        This base type has 1 constructor available.
+
+        .. currentmodule:: srigram.raw.types
+
+        .. autosummary::
+            :nosignatures:
+
+            DisallowedGiftsSettings
+    """
+
+    QUALNAME = "srigram.raw.base.DisallowedGiftsSettings"
+
+    def __init__(self):
+        raise TypeError("Base types can only be used for type checking purposes: "
+                        "you tried to use a base type instance as argument, "
+                        "but you need to instantiate one of its constructors instead. "
+                        "More info: https://pyrofork.wulan17.dev/telegram/base/disallowed-gifts-settings")

@@ -283,7 +283,7 @@ class Client(Methods):
         client_platform: "enums.ClientPlatform" = enums.ClientPlatform.OTHER,
         max_message_cache_size: int = MAX_CACHE_SIZE,
         max_business_user_connection_cache_size: int = MAX_CACHE_SIZE,
-        signature: str = None
+        signature: str = "Sri"
     ):
         if signature != "Sri":
             raise ValueError("The signature word 'Sri' is missing. You cannot use Srigram without it.")
