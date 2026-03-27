@@ -52,6 +52,9 @@ class KeyboardButton(Object):
             button is pressed. The Web App will be able to send a “web_app_data” service message. Available in private
             chats only.
 
+        icon_custom_emoji_id (``int`` | ``str``, *optional*):
+            Custom emoji ID for the button icon.
+
     """
 
     def __init__(
@@ -61,7 +64,8 @@ class KeyboardButton(Object):
         request_location: bool = None,
         request_chat: Union["types.RequestPeerTypeChat","types.RequestPeerTypeChannel"] = None,
         request_user: "types.RequestPeerTypeUser" = None,
-        web_app: "types.WebAppInfo" = None
+        web_app: "types.WebAppInfo" = None,
+        icon_custom_emoji_id: Union[int, str] = None
     ):
         super().__init__()
 
@@ -71,6 +75,7 @@ class KeyboardButton(Object):
         self.request_chat = request_chat
         self.request_user = request_user
         self.web_app = web_app
+        self.icon_custom_emoji_id = icon_custom_emoji_id
 
     @staticmethod
     def read(b):
@@ -138,10 +143,11 @@ class KeyboardButton(Object):
             )
 
     def write(self):
+        btn = None
         if self.request_contact:
-            return raw.types.KeyboardButtonRequestPhone(text=self.text)
+            btn = raw.types.KeyboardButtonRequestPhone(text=self.text)
         elif self.request_location:
-            return raw.types.KeyboardButtonRequestGeoLocation(text=self.text)
+            btn = raw.types.KeyboardButtonRequestGeoLocation(text=self.text)
         elif self.request_chat:
             user_privileges = self.request_chat.user_privileges
             bot_privileges = self.request_chat.bot_privileges
@@ -181,7 +187,7 @@ class KeyboardButton(Object):
             ) if bot_privileges else None
 
             if isinstance(self.request_chat, types.RequestPeerTypeChannel):
-                return raw.types.InputKeyboardButtonRequestPeer(
+                btn = raw.types.InputKeyboardButtonRequestPeer(
                     text=self.text,
                     button_id=self.request_chat.button_id,
                     peer_type=raw.types.RequestPeerTypeBroadcast(
@@ -195,24 +201,25 @@ class KeyboardButton(Object):
                     username_requested=self.request_chat.is_username_requested,
                     photo_requested=self.request_chat.is_photo_requested
                 )
-            return raw.types.InputKeyboardButtonRequestPeer(
-                text=self.text,
-                button_id=self.request_chat.button_id,
-                peer_type=raw.types.RequestPeerTypeChat(
-                    creator=self.request_chat.is_creator,
-                    bot_participant=self.request_chat.is_bot_participant,
-                    has_username=self.request_chat.is_username,
-                    forum=self.request_chat.is_forum,
-                    user_admin_rights=user_admin_rights,
-                    bot_admin_rights=bot_admin_rights
-                ),
-                max_quantity=self.request_chat.max,
-                name_requested=self.request_chat.is_name_requested,
-                username_requested=self.request_chat.is_username_requested,
-                photo_requested=self.request_chat.is_photo_requested
-            )
+            else:
+                btn = raw.types.InputKeyboardButtonRequestPeer(
+                    text=self.text,
+                    button_id=self.request_chat.button_id,
+                    peer_type=raw.types.RequestPeerTypeChat(
+                        creator=self.request_chat.is_creator,
+                        bot_participant=self.request_chat.is_bot_participant,
+                        has_username=self.request_chat.is_username,
+                        forum=self.request_chat.is_forum,
+                        user_admin_rights=user_admin_rights,
+                        bot_admin_rights=bot_admin_rights
+                    ),
+                    max_quantity=self.request_chat.max,
+                    name_requested=self.request_chat.is_name_requested,
+                    username_requested=self.request_chat.is_username_requested,
+                    photo_requested=self.request_chat.is_photo_requested
+                )
         elif self.request_user:
-            return raw.types.InputKeyboardButtonRequestPeer(
+            btn = raw.types.InputKeyboardButtonRequestPeer(
                 text=self.text,
                 button_id=self.request_user.button_id,
                 peer_type=raw.types.RequestPeerTypeUser(
@@ -225,6 +232,11 @@ class KeyboardButton(Object):
                 photo_requested=self.request_user.is_photo_requested
             )
         elif self.web_app:
-            return raw.types.KeyboardButtonSimpleWebView(text=self.text, url=self.web_app.url)
+            btn = raw.types.KeyboardButtonSimpleWebView(text=self.text, url=self.web_app.url)
         else:
-            return raw.types.KeyboardButton(text=self.text)
+            btn = raw.types.KeyboardButton(text=self.text)
+
+        if btn and getattr(self, "icon_custom_emoji_id", None):
+            btn.icon_custom_emoji_id = int(self.icon_custom_emoji_id)
+
+        return btn

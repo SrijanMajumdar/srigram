@@ -77,6 +77,7 @@ from .send_web_page import SendWebPage
 from .start_bot import StartBot
 from .stop_poll import StopPoll
 from .stream_media import StreamMedia
+from .stream_message import StreamMessage
 from .vote_poll import VotePoll
 from .transcribe_audio import TranscribeAudio
 from .translate_text import TranslateText
@@ -141,6 +142,7 @@ class Messages(
     GetDiscussionReplies,
     GetDiscussionRepliesCount,
     StreamMedia,
+    StreamMessage,
     GetCustomEmojiStickers,
     TranscribeAudio,
     TranslateText,
