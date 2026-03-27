@@ -79,6 +79,9 @@ class InlineKeyboardButton(Object):
 
         style (``str``, *optional*):
             Button style. One of "primary", "danger", "success" or "secondary".
+
+        icon_custom_emoji_id (``int`` | ``str``, *optional*):
+            Custom emoji ID for the button icon.
     """
 
     def __init__(
@@ -94,7 +97,8 @@ class InlineKeyboardButton(Object):
         callback_game: Optional["types.CallbackGame"] = None,
         requires_password: Optional[bool] = None,
         copy_text: Optional[str] = None,
-        style: str = None
+        style: str = None,
+        icon_custom_emoji_id: Union[int, str] = None
     ):
         super().__init__()
 
@@ -111,6 +115,7 @@ class InlineKeyboardButton(Object):
         # self.pay = pay
         self.copy_text = copy_text
         self.style = style
+        self.icon_custom_emoji_id = icon_custom_emoji_id
 
     @staticmethod
     def read(b: "raw.base.KeyboardButton"):
@@ -191,69 +196,76 @@ class InlineKeyboardButton(Object):
                 bg_success=self.style == "success"
             )
 
+        btn = None
+
         if self.callback_data is not None:
             # Telegram only wants bytes, but we are allowed to pass strings too, for convenience.
             data = bytes(self.callback_data, "utf-8") if isinstance(self.callback_data, str) else self.callback_data
 
-            return raw.types.KeyboardButtonCallback(
+            btn = raw.types.KeyboardButtonCallback(
                 text=self.text,
                 data=data,
                 requires_password=self.requires_password,
                 style=style_obj
             )
 
-        if self.url is not None:
-            return raw.types.KeyboardButtonUrl(
+        elif self.url is not None:
+            btn = raw.types.KeyboardButtonUrl(
                 text=self.text,
                 url=self.url,
                 style=style_obj
             )
 
-        if self.login_url is not None:
-            return self.login_url.write(
+        elif self.login_url is not None:
+            btn = self.login_url.write(
                 text=self.text,
                 bot=await client.resolve_peer(self.login_url.bot_username or "self"),
                 style=style_obj
             )
 
-        if self.user_id is not None:
-            return raw.types.InputKeyboardButtonUserProfile(
+        elif self.user_id is not None:
+            btn = raw.types.InputKeyboardButtonUserProfile(
                 text=self.text,
                 user_id=await client.resolve_peer(self.user_id),
                 style=style_obj
             )
 
-        if self.switch_inline_query is not None:
-            return raw.types.KeyboardButtonSwitchInline(
+        elif self.switch_inline_query is not None:
+            btn = raw.types.KeyboardButtonSwitchInline(
                 text=self.text,
                 query=self.switch_inline_query,
                 style=style_obj
             )
 
-        if self.switch_inline_query_current_chat is not None:
-            return raw.types.KeyboardButtonSwitchInline(
+        elif self.switch_inline_query_current_chat is not None:
+            btn = raw.types.KeyboardButtonSwitchInline(
                 text=self.text,
                 query=self.switch_inline_query_current_chat,
                 same_peer=True,
                 style=style_obj
             )
 
-        if self.callback_game is not None:
-            return raw.types.KeyboardButtonGame(
+        elif self.callback_game is not None:
+            btn = raw.types.KeyboardButtonGame(
                 text=self.text,
                 style=style_obj
             )
 
-        if self.web_app is not None:
-            return raw.types.KeyboardButtonWebView(
+        elif self.web_app is not None:
+            btn = raw.types.KeyboardButtonWebView(
                 text=self.text,
                 url=self.web_app.url,
                 style=style_obj
             )
 
-        if self.copy_text is not None:
-            return raw.types.KeyboardButtonCopy(
+        elif self.copy_text is not None:
+            btn = raw.types.KeyboardButtonCopy(
                 text=self.text,
                 copy_text=self.copy_text,
                 style=style_obj
             )
+
+        if btn and getattr(self, "icon_custom_emoji_id", None):
+            btn.icon_custom_emoji_id = int(self.icon_custom_emoji_id)
+
+        return btn
