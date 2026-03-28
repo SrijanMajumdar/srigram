@@ -183,7 +183,7 @@ class InlineKeyboardButton(Object):
         if isinstance(b, raw.types.KeyboardButtonBuy):
             return types.InlineKeyboardButtonBuy.read(b)
 
-   async def write(self, client: "srigram.Client"):
+    async def write(self, client: "srigram.Client"):
         style_obj = None
         if self.style:
             from srigram.raw.types import KeyboardButtonStyle
