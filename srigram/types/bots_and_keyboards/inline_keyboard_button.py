@@ -94,7 +94,7 @@ class InlineKeyboardButton(Object):
         callback_game: Optional["types.CallbackGame"] = None,
         requires_password: Optional[bool] = None,
         copy_text: Optional[str] = None,
-        style: str = None
+        style: str = None,
         icon_custom_emoji_id: int | str = None
     ):
         super().__init__()
