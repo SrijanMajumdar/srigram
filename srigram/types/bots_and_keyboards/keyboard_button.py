@@ -62,6 +62,7 @@ class KeyboardButton(Object):
         request_chat: Union["types.RequestPeerTypeChat","types.RequestPeerTypeChannel"] = None,
         request_user: "types.RequestPeerTypeUser" = None,
         web_app: "types.WebAppInfo" = None,
+        style: str = None,
         icon_custom_emoji_id: int | str = None
     ):
         super().__init__()
@@ -72,6 +73,7 @@ class KeyboardButton(Object):
         self.request_chat = request_chat
         self.request_user = request_user
         self.web_app = web_app
+        self.style = style
         self.icon_custom_emoji_id = icon_custom_emoji_id
 
     @staticmethod
@@ -140,12 +142,24 @@ class KeyboardButton(Object):
             )
 
     def write(self):
-        btn = None
+        style_obj = None
+        has_style = bool(getattr(self, "style", None))
+        has_emoji = bool(getattr(self, "icon_custom_emoji_id", None))
+
+        # Pack the emoji and color inside the Style object natively
+        if has_style or has_emoji:
+            from srigram.raw.types import KeyboardButtonStyle
+            style_obj = KeyboardButtonStyle(
+                bg_primary=self.style == "primary" if has_style else False,
+                bg_danger=self.style == "danger" if has_style else False,
+                bg_success=self.style == "success" if has_style else False,
+                icon=int(self.icon_custom_emoji_id) if has_emoji else None
+            )
 
         if self.request_contact:
-            btn = raw.types.KeyboardButtonRequestPhone(text=self.text)
+            return raw.types.KeyboardButtonRequestPhone(text=self.text, style=style_obj)
         elif self.request_location:
-            btn = raw.types.KeyboardButtonRequestGeoLocation(text=self.text)
+            return raw.types.KeyboardButtonRequestGeoLocation(text=self.text, style=style_obj)
         elif self.request_chat:
             user_privileges = self.request_chat.user_privileges
             bot_privileges = self.request_chat.bot_privileges
@@ -185,7 +199,7 @@ class KeyboardButton(Object):
             ) if bot_privileges else None
 
             if isinstance(self.request_chat, types.RequestPeerTypeChannel):
-                btn = raw.types.InputKeyboardButtonRequestPeer(
+                return raw.types.InputKeyboardButtonRequestPeer(
                     text=self.text,
                     button_id=self.request_chat.button_id,
                     peer_type=raw.types.RequestPeerTypeBroadcast(
@@ -197,10 +211,11 @@ class KeyboardButton(Object):
                     max_quantity=self.request_chat.max,
                     name_requested=self.request_chat.is_name_requested,
                     username_requested=self.request_chat.is_username_requested,
-                    photo_requested=self.request_chat.is_photo_requested
+                    photo_requested=self.request_chat.is_photo_requested,
+                    style=style_obj
                 )
             else:
-                btn = raw.types.InputKeyboardButtonRequestPeer(
+                return raw.types.InputKeyboardButtonRequestPeer(
                     text=self.text,
                     button_id=self.request_chat.button_id,
                     peer_type=raw.types.RequestPeerTypeChat(
@@ -214,10 +229,11 @@ class KeyboardButton(Object):
                     max_quantity=self.request_chat.max,
                     name_requested=self.request_chat.is_name_requested,
                     username_requested=self.request_chat.is_username_requested,
-                    photo_requested=self.request_chat.is_photo_requested
+                    photo_requested=self.request_chat.is_photo_requested,
+                    style=style_obj
                 )
         elif self.request_user:
-            btn = raw.types.InputKeyboardButtonRequestPeer(
+            return raw.types.InputKeyboardButtonRequestPeer(
                 text=self.text,
                 button_id=self.request_user.button_id,
                 peer_type=raw.types.RequestPeerTypeUser(
@@ -227,15 +243,17 @@ class KeyboardButton(Object):
                 max_quantity=self.request_user.max,
                 name_requested=self.request_user.is_name_requested,
                 username_requested=self.request_user.is_username_requested,
-                photo_requested=self.request_user.is_photo_requested
+                photo_requested=self.request_user.is_photo_requested,
+                style=style_obj
             )
         elif self.web_app:
-            btn = raw.types.KeyboardButtonSimpleWebView(text=self.text, url=self.web_app.url)
+            return raw.types.KeyboardButtonSimpleWebView(
+                text=self.text, 
+                url=self.web_app.url,
+                style=style_obj
+            )
         else:
-            btn = raw.types.KeyboardButton(text=self.text)
-
-        # ---- INJECT EMOJI AND RETURN ----
-        if btn and getattr(self, "icon_custom_emoji_id", None):
-            btn.icon_custom_emoji_id = int(self.icon_custom_emoji_id)
-
-        return btn
+            return raw.types.KeyboardButton(
+                text=self.text,
+                style=style_obj
+            )
