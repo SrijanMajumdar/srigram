@@ -1,21 +1,21 @@
-#  Pyrofork - Telegram MTProto API Client Library for Python
+#  Srigram - Telegram MTProto API Client Library for Python
 #  Copyright (C) 2017-present Dan <https://github.com/delivrance>
-#  Copyright (C) 2022-present Mayuri-Chan <https://github.com/Mayuri-Chan>
+#  Copyright (C) 2026-present SrijanMajumdar <https://github.com/SrijanMajumdar>
 #
-#  This file is part of Pyrofork.
+#  This file is part of Srigram.
 #
-#  Pyrofork is free software: you can redistribute it and/or modify
+#  Srigram is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU Lesser General Public License as published
 #  by the Free Software Foundation, either version 3 of the License, or
 #  (at your option) any later version.
 #
-#  Pyrofork is distributed in the hope that it will be useful,
+#  Srigram is distributed in the hope that it will be useful,
 #  but WITHOUT ANY WARRANTY; without even the implied warranty of
 #  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 #  GNU Lesser General Public License for more details.
 #
 #  You should have received a copy of the GNU Lesser General Public License
-#  along with Pyrofork.  If not, see <http://www.gnu.org/licenses/>.
+#  along with Srigram.  If not, see <http://www.gnu.org/licenses/>.
 
 import logging
 from datetime import datetime
@@ -4321,14 +4321,14 @@ class Message(Object, Update):
 
             await client.send_web_page(
                 chat_id=message.chat.id,
-                url="https://github.com/Mayuri-Chan/pyrofork",
+                url="https://github.com/SrijanMajumdar/srigram",
                 reply_to_message_id=message.id
             )
 
         Example:
             .. code-block:: python
 
-                await message.reply_web_page("https://github.com/Mayuri-Chan/pyrofork")
+                await message.reply_web_page("https://github.com/SrijanMajumdar/srigram")
 
         Parameters:
             url (``str``):

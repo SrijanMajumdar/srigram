@@ -1,21 +1,21 @@
-#  Pyrofork - Telegram MTProto API Client Library for Python
+#  Srigram - Telegram MTProto API Client Library for Python
 #  Copyright (C) 2017-present Dan <https://github.com/delivrance>
-#  Copyright (C) 2022-present Mayuri-Chan <https://github.com/Mayuri-Chan>
+#  Copyright (C) 2026-present SrijanMajumdar <https://github.com/SrijanMajumdar>
 #
-#  This file is part of Pyrofork.
+#  This file is part of Srigram.
 #
-#  Pyrofork is free software: you can redistribute it and/or modify
+#  Srigram is free software: you can redistribute it and/or modify
 #  it under the terms of the GNU Lesser General Public License as published
 #  by the Free Software Foundation, either version 3 of the License, or
 #  (at your option) any later version.
 #
-#  Pyrofork is distributed in the hope that it will be useful,
+#  Srigram is distributed in the hope that it will be useful,
 #  but WITHOUT ANY WARRANTY; without even the implied warranty of
 #  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 #  GNU Lesser General Public License for more details.
 #
 #  You should have received a copy of the GNU Lesser General Public License
-#  along with Pyrofork.  If not, see <http://www.gnu.org/licenses/>.
+#  along with Srigram.  If not, see <http://www.gnu.org/licenses/>.
 
 from datetime import datetime
 from typing import Union, List, Optional
@@ -143,7 +143,7 @@ class SendMessage:
                 await app.send_message("me", "Message sent with **Srigram**!")
 
                 # Disable web page previews
-                await app.send_message("me", "https://pyrofork.wulan17.dev",
+                await app.send_message("me", "https://srigram.wulan17.dev",
                     disable_web_page_preview=True)
 
                 # Reply to a message using its id
@@ -167,7 +167,7 @@ class SendMessage:
                     reply_markup=InlineKeyboardMarkup(
                         [
                             [InlineKeyboardButton("Data", callback_data="callback_data")],
-                            [InlineKeyboardButton("Docs", url="https://pyrofork.wulan17.dev")]
+                            [InlineKeyboardButton("Docs", url="https://srigram.wulan17.dev")]
                         ]))
         """
 

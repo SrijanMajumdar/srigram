@@ -1,5 +1,5 @@
 #  PyroFork - Telegram MTProto API Client Library for Python
-#  Copyright (C) 2022-present Mayuri-Chan <https://github.com/Mayuri-Chan>
+#  Copyright (C) 2026-present SrijanMajumdar <https://github.com/SrijanMajumdar>
 #
 #  This file is part of PyroFork.
 #

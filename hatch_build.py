@@ -1,6 +1,6 @@
 #  Pyrofork - Telegram MTProto API Client Library for Python
 #  Copyright (C) 2023-present Hydrogram <https://hydrogram.org>
-#  Copyright (C) 2022-present Mayuri-Chan <https://github.com/Mayuri-Chan>
+#  Copyright (C) 2026-present Mayuri-Chan <https://github.com/SrijanMajumdar>
 #
 #  This file is part of Pyrofork.
 #
