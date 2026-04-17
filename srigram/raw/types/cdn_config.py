@@ -1,0 +1,71 @@
+#  Srigram - Telegram MTProto API Framework for Python
+#  Copyright (C) 2026 Srigram
+#
+#  This product is a fork and includes software originally developed by Dan Tès (Pyrogram).
+#  Copyright (C) 2017-2024 Dan <https://github.com/delivrance>
+#
+#  This product also includes modifications by Pyrofork Contributors.
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class CdnConfig(TLObject):  # type: ignore
+    """Telegram API type.
+
+    Constructor of :obj:`~srigram.raw.base.CdnConfig`.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``5725E40A``
+
+    Parameters:
+        public_keys (List of :obj:`CdnPublicKey <srigram.raw.base.CdnPublicKey>`):
+            N/A
+
+    Functions:
+        This object can be returned by 1 function.
+
+        .. currentmodule:: srigram.raw.functions
+
+        .. autosummary::
+            :nosignatures:
+
+            help.GetCdnConfig
+    """
+
+    __slots__: List[str] = ["public_keys"]
+
+    ID = 0x5725e40a
+    QUALNAME = "types.CdnConfig"
+
+    def __init__(self, *, public_keys: List["raw.base.CdnPublicKey"]) -> None:
+        self.public_keys = public_keys  # Vector<CdnPublicKey>
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "CdnConfig":
+        # No flags
+        
+        public_keys = TLObject.read(b)
+        
+        return CdnConfig(public_keys=public_keys)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        # No flags
+        
+        b.write(Vector(self.public_keys))
+        
+        return b.getvalue()

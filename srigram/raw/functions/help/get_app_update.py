@@ -1,0 +1,62 @@
+#  Srigram - Telegram MTProto API Framework for Python
+#  Copyright (C) 2026 Srigram
+#
+#  This product is a fork and includes software originally developed by Dan Tès (Pyrogram).
+#  Copyright (C) 2017-2024 Dan <https://github.com/delivrance>
+#
+#  This product also includes modifications by Pyrofork Contributors.
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class GetAppUpdate(TLObject):  # type: ignore
+    """Telegram API function.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``522D5A7D``
+
+    Parameters:
+        source (``str``):
+            N/A
+
+    Returns:
+        :obj:`help.AppUpdate <srigram.raw.base.help.AppUpdate>`
+    """
+
+    __slots__: List[str] = ["source"]
+
+    ID = 0x522d5a7d
+    QUALNAME = "functions.help.GetAppUpdate"
+
+    def __init__(self, *, source: str) -> None:
+        self.source = source  # string
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "GetAppUpdate":
+        # No flags
+        
+        source = String.read(b)
+        
+        return GetAppUpdate(source=source)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        # No flags
+        
+        b.write(String(self.source))
+        
+        return b.getvalue()

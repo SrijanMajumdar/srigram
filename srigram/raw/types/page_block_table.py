@@ -1,0 +1,84 @@
+#  Srigram - Telegram MTProto API Framework for Python
+#  Copyright (C) 2026 Srigram
+#
+#  This product is a fork and includes software originally developed by Dan Tès (Pyrogram).
+#  Copyright (C) 2017-2024 Dan <https://github.com/delivrance>
+#
+#  This product also includes modifications by Pyrofork Contributors.
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class PageBlockTable(TLObject):  # type: ignore
+    """Telegram API type.
+
+    Constructor of :obj:`~srigram.raw.base.PageBlock`.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``BF4DEA82``
+
+    Parameters:
+        title (:obj:`RichText <srigram.raw.base.RichText>`):
+            N/A
+
+        rows (List of :obj:`PageTableRow <srigram.raw.base.PageTableRow>`):
+            N/A
+
+        bordered (``bool``, *optional*):
+            N/A
+
+        striped (``bool``, *optional*):
+            N/A
+
+    """
+
+    __slots__: List[str] = ["title", "rows", "bordered", "striped"]
+
+    ID = 0xbf4dea82
+    QUALNAME = "types.PageBlockTable"
+
+    def __init__(self, *, title: "raw.base.RichText", rows: List["raw.base.PageTableRow"], bordered: Optional[bool] = None, striped: Optional[bool] = None) -> None:
+        self.title = title  # RichText
+        self.rows = rows  # Vector<PageTableRow>
+        self.bordered = bordered  # flags.0?true
+        self.striped = striped  # flags.1?true
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "PageBlockTable":
+        
+        flags = Int.read(b)
+        
+        bordered = True if flags & (1 << 0) else False
+        striped = True if flags & (1 << 1) else False
+        title = TLObject.read(b)
+        
+        rows = TLObject.read(b)
+        
+        return PageBlockTable(title=title, rows=rows, bordered=bordered, striped=striped)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        flags = 0
+        flags |= (1 << 0) if self.bordered else 0
+        flags |= (1 << 1) if self.striped else 0
+        b.write(Int(flags))
+        
+        b.write(self.title.write())
+        
+        b.write(Vector(self.rows))
+        
+        return b.getvalue()

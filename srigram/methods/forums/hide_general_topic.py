@@ -1,0 +1,52 @@
+#  Srigram - Telegram MTProto API Client Library for Python
+#  Copyright (C) 2026-present SrijanMajumdar <https://github.com/SrijanMajumdar>
+#
+#  This file is part of Srigram.
+#
+#  Srigram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Srigram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Srigram.  If not, see <http://www.gnu.org/licenses/>.
+import srigram
+from srigram import raw
+from typing import Union
+
+
+class HideGeneralTopic:
+    async def hide_general_topic(
+        self: "srigram.Client",
+        chat_id: Union[int, str]
+    ) -> bool:
+        """hide a general forum topic.
+
+        .. include:: /_includes/usable-by/users-bots.rst
+
+        Parameters:
+            chat_id (``int`` | ``str``):
+                Unique identifier (int) or username (str) of the target chat.
+                You can also use chat public link in form of *t.me/<username>* (str).
+
+        Returns:
+            `bool`: On success, a True is returned.
+
+        Example:
+            .. code-block:: python
+
+                await app.hide_general_topic(chat_id)
+        """
+        await self.invoke(
+            raw.functions.messages.EditForumTopic(
+                channel=await self.resolve_peer(chat_id),
+                topic_id=1,
+                hidden=True
+            )
+        )
+        return True

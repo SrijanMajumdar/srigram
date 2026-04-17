@@ -1,0 +1,66 @@
+#  Srigram - Telegram MTProto API Framework for Python
+#  Copyright (C) 2026 Srigram
+#
+#  This product is a fork and includes software originally developed by Dan Tès (Pyrogram).
+#  Copyright (C) 2017-2024 Dan <https://github.com/delivrance>
+#
+#  This product also includes modifications by Pyrofork Contributors.
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class UpdateBusinessGreetingMessage(TLObject):  # type: ignore
+    """Telegram API function.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``66CDAFC4``
+
+    Parameters:
+        message (:obj:`InputBusinessGreetingMessage <srigram.raw.base.InputBusinessGreetingMessage>`, *optional*):
+            N/A
+
+    Returns:
+        ``bool``
+    """
+
+    __slots__: List[str] = ["message"]
+
+    ID = 0x66cdafc4
+    QUALNAME = "functions.account.UpdateBusinessGreetingMessage"
+
+    def __init__(self, *, message: "raw.base.InputBusinessGreetingMessage" = None) -> None:
+        self.message = message  # flags.0?InputBusinessGreetingMessage
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "UpdateBusinessGreetingMessage":
+        
+        flags = Int.read(b)
+        
+        message = TLObject.read(b) if flags & (1 << 0) else None
+        
+        return UpdateBusinessGreetingMessage(message=message)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        flags = 0
+        flags |= (1 << 0) if self.message is not None else 0
+        b.write(Int(flags))
+        
+        if self.message is not None:
+            b.write(self.message.write())
+        
+        return b.getvalue()

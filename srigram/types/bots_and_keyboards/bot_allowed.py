@@ -1,0 +1,68 @@
+#  Srigram - Telegram MTProto API Client Library for Python
+#  Copyright (C) 2026-present SrijanMajumdar <https://github.com/SrijanMajumdar>
+#
+#  This file is part of Srigram.
+#
+#  Srigram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Srigram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Srigram.  If not, see <http://www.gnu.org/licenses/>.
+
+import srigram
+
+from typing import Optional
+
+from srigram import raw, types
+from ..object import Object
+
+
+class BotAllowed(Object):
+    
+    """Contains information about a allowed bot.
+
+    Parameters:
+        attach_menu (``bool``, *optional*):
+            True, if the bot can attach to menu.
+
+        from_request (``bool``, *optional*):
+            True, if the bot is allowed from request.
+
+        domain (``str``, *optional*):
+            The domain of the bot.
+
+        app (:obj:`~srigram.types.BotApp`, *optional*):
+            The app of the bot.
+    """
+    
+    def __init__(
+        self,
+        *,
+        attach_menu: Optional[bool] = None,
+        from_request: Optional[bool] = None,
+        domain: Optional[str] = None,
+        app: Optional["types.BotApp"] = None
+    ):
+        super().__init__()
+    
+        self.attach_menu = attach_menu
+        self.from_request = from_request
+        self.domain = domain
+        self.app = app
+    
+    @staticmethod
+    def _parse(client: "srigram.Client", bot_allowed: "raw.types.BotAllowed") -> "BotAllowed":
+        bot_app = getattr(bot_allowed, "app", None)
+        return BotAllowed(
+            attach_menu=getattr(bot_allowed, "attach_menu", None),
+            from_request=getattr(bot_allowed, "from_request", None),
+            domain=getattr(bot_allowed, "domain", None),
+            app=types.BotApp._parse(client, bot_app) if bot_app is not None else None
+        )

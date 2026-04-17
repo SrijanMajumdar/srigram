@@ -1,0 +1,62 @@
+#  Srigram - Telegram MTProto API Framework for Python
+#  Copyright (C) 2026 Srigram
+#
+#  This product is a fork and includes software originally developed by Dan Tès (Pyrogram).
+#  Copyright (C) 2017-2024 Dan <https://github.com/delivrance>
+#
+#  This product also includes modifications by Pyrofork Contributors.
+
+from io import BytesIO
+
+from srigram.raw.core.primitives import Int, Long, Int128, Int256, Bool, Bytes, String, Double, Vector
+from srigram.raw.core import TLObject
+from srigram import raw
+from typing import List, Optional, Any
+
+# # # # # # # # # # # # # # # # # # # # # # # #
+#               !!! WARNING !!!               #
+#          This is a generated file!          #
+# All changes made in this file will be lost! #
+# # # # # # # # # # # # # # # # # # # # # # # #
+
+
+class InvalidateSignInCodes(TLObject):  # type: ignore
+    """Telegram API function.
+
+    Details:
+        - Layer: ``222``
+        - ID: ``CA8AE8BA``
+
+    Parameters:
+        codes (List of ``str``):
+            N/A
+
+    Returns:
+        ``bool``
+    """
+
+    __slots__: List[str] = ["codes"]
+
+    ID = 0xca8ae8ba
+    QUALNAME = "functions.account.InvalidateSignInCodes"
+
+    def __init__(self, *, codes: List[str]) -> None:
+        self.codes = codes  # Vector<string>
+
+    @staticmethod
+    def read(b: BytesIO, *args: Any) -> "InvalidateSignInCodes":
+        # No flags
+        
+        codes = TLObject.read(b, String)
+        
+        return InvalidateSignInCodes(codes=codes)
+
+    def write(self, *args) -> bytes:
+        b = BytesIO()
+        b.write(Int(self.ID, False))
+
+        # No flags
+        
+        b.write(Vector(self.codes, String))
+        
+        return b.getvalue()
